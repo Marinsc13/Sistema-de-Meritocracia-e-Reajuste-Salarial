@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Meritocracia</title>
+
+<style>
+    body {
+        font-family:'Times New Roman', Times, serif;
+        margin: 0;
+        background-color: #f4f4f4;
+    }
+
+    .container {
+        display: flex;
+        height: 100vh;
+    }
+
+    .formulario {
+        width: 50%;
+        padding: 40px;
+        background-color: rgba(255, 255, 255, 0.811);
+        box-shadow: 2px 0px 10px rgba(0,0,0,0.1);
+    }
+
+    .historico {
+        width: 50%;
+        padding: 40px;
+        background-color: #d283d39d;
+    }
+
+    h2 {
+        margin-top: 0;
+    }
+
+    input, select, button {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        font-size: 16px;
+    }
+
+    button {
+        background-color: #a508e3;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #e005e0;
+    }
+
+    .resultado {
+        background-color: white;
+        padding: 20px;
+        margin-top: 20px;
+        border-radius: 5px;
+        white-space: pre-line;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="formulario">
+        <h2>Avaliação de Colaborador</h2>
+
+        <input type="text" id="nome" placeholder="Nome do colaborador">
+
+        <input type="text" id="salario" placeholder="Salário atual">
+
+        <select id="cargo">
+            <option value="">Selecione o cargo</option>
+            <option value="aprendiz">Aprendiz</option>
+            <option value="analista">Analista de TI</option>
+            <option value="gerente">Gerente de TI</option>
+            <option value="diretor">Diretor de TI</option>
+        </select>
+
+        <input type="number" id="faltas" placeholder="Quantidade de faltas">
+
+        <input type="number" id="atrasos" placeholder="Quantidade de atrasos">
+
+        <button onclick="avaliar()">Calcular Reajuste</button>
+    </div>
+    <div class="historico">
+        <h2>Painel de Histórico</h2>
+        <div class="resultado" id="resultado">
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+function avaliar() {
+
+    let nome = document.getElementById("nome").value;
+    let salario = parseFloat(document.getElementById("salario").value);
+    let cargo = document.getElementById("cargo").value;
+    let faltas = parseInt(document.getElementById("faltas").value);
+    let atrasos = parseInt(document.getElementById("atrasos").value);
+
+    let percentual = 0;
+
+    if (cargo === "aprendiz") {
+        percentual = 0;
+    } else if (cargo === "analista") {
+        percentual = 0.10;
+    } else if (cargo === "gerente") {
+        percentual = 0.15;
+    } else if (cargo === "diretor") {
+        percentual = 0.20;
+    }
+
+    let aumento = salario * percentual;
+    let novoSalario = salario + aumento;
+
+    let historicoLimpo = (faltas === 0 && atrasos === 0);
+
+    let mensagem = "";
+
+    if (historicoLimpo) {
+
+        mensagem = `
+Relatório de Avaliação - TechSoluções
+
+Colaborador: ${nome}
+Cargo: ${cargo}
+Salário Atual: R$ ${salario.toFixed(2)}
+
+Percentual de Reajuste: ${(percentual * 100)}%
+Valor do Aumento: R$ ${aumento.toFixed(2)}
+
+Novo Salário: R$ ${novoSalario.toFixed(2)}
+
+Status: REAJUSTE APROVADO ✅
+`;
+
+    } else {
+
+        mensagem = `
+Relatório de Avaliação
+
+Colaborador: ${nome}
+Cargo: ${cargo}
+
+⚠ Atenção:
+O colaborador possui ${faltas} falta(s) e ${atrasos} atraso(s).
+
+De acordo com a regra de mérito,
+o reajuste foi BLOQUEADO.
+
+Favor procurar o RH para orientação.
+`;
+
+    }
+
+    document.getElementById("resultado").innerText = mensagem;
+}
+
+</script>
+
+</body>
+</html>
